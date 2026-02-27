@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\ReadADC.obj" 
+TO ".\Objects\ReadADC" 
+PRINT(".\Listings\ReadADC.m51")

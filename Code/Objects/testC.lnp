@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\testC.obj" 
+TO ".\Objects\testC" 
+PRINT(".\Listings\testC.m51")

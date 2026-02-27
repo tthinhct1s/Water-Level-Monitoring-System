@@ -1,0 +1,1 @@
+"ReadADC.a51" SET (SMALL) DEBUG PRINT(.\Listings\ReadADC.lst) OBJECT(.\Objects\ReadADC.obj) EP

@@ -1,0 +1,501 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    05/25/2025  18:15:40  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\final.obj TO .\Objects\final PRINT (.\Listings\final.m51)
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\final.obj (FINAL)
+
+
+LINK MAP OF MODULE:  .\Objects\final (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+* OVERLAP * CODE    0000H     1329H     ABSOLUTE     
+            CODE    1329H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+UNRESOLVED EXTERNAL SYMBOLS:
+   ?C_START
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\final (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:1329H         SEGMENT       ?C_C51STARTUP
+  I:0008H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:132CH         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:1329H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 2
+
+
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:1329H         LINE#         133
+  C:132BH         LINE#         134
+  C:132CH         LINE#         135
+  C:132DH         LINE#         136
+  C:132FH         LINE#         185
+  C:1332H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        FINAL
+  D:00F0H         SYMBOL        B
+  C:1000H         SYMBOL        BIG_FONT_TABLE
+  C:1139H         SYMBOL        DELAY
+  C:12D6H         SYMBOL        DISPLAY_2DIGIT
+  C:1294H         SYMBOL        DISPLAY_BIG_DIGIT
+  C:113BH         SYMBOL        DLOOP1
+  C:113DH         SYMBOL        DLOOP2
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  C:122AH         SYMBOL        DRAW_TEXT
+  C:1234H         SYMBOL        DRAW_TEXT_LOOP
+  B:00A8H.7       SYMBOL        EA
+  C:000CH         SYMBOL        ENG
+  B:0020H.0       SYMBOL        ENGLISH_MODE
+  C:1320H         SYMBOL        ENG_MODE
+  B:00A8H.0       SYMBOL        EX0
+  C:11E7H         SYMBOL        FILL_COLUMN
+  C:11DBH         SYMBOL        FILL_PAGE
+  C:10F0H         SYMBOL        FONT_A
+  C:10D2H         SYMBOL        FONT_C
+  C:10FAH         SYMBOL        FONT_E
+  C:110EH         SYMBOL        FONT_L
+  C:1104H         SYMBOL        FONT_L_UPPER
+  C:10C8H         SYMBOL        FONT_M
+  C:10DCH         SYMBOL        FONT_N
+  C:10E6H         SYMBOL        FONT_O_HORN
+  C:10FFH         SYMBOL        FONT_R
+  C:10D7H         SYMBOL        FONT_SPACE
+  C:10F5H         SYMBOL        FONT_T
+  C:10E1H         SYMBOL        FONT_U_HORN
+  C:10CDH         SYMBOL        FONT_U_HORN_ACUTE
+  C:1109H         SYMBOL        FONT_V
+  C:10EBH         SYMBOL        FONT_W
+  C:12B0H         SYMBOL        HIGHTS_BYTES
+  C:112AH         SYMBOL        HOLD_LOOP
+  C:1142H         SYMBOL        I2C_START
+  C:114CH         SYMBOL        I2C_STOP
+  C:1153H         SYMBOL        I2C_WRITE
+  C:1155H         SYMBOL        I2C_WRITE_LOOP
+  C:0003H         SYMBOL        INTERUP
+  B:0088H.0       SYMBOL        IT0
+  C:12C8H         SYMBOL        LOW_BYTES
+  C:1113H         SYMBOL        MAIN
+  C:11D9H         SYMBOL        OLED_CLEAR
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 3
+
+
+  C:116FH         SYMBOL        OLED_COMMAND
+  C:117FH         SYMBOL        OLED_DATA
+  C:118FH         SYMBOL        OLED_INIT
+  D:0080H         SYMBOL        P0
+  D:0090H         SYMBOL        P1
+  D:00A0H         SYMBOL        P2
+  C:12F8H         SYMBOL        READ_ADC
+  C:12EDH         SYMBOL        READ_SENSOR
+  B:00A0H.1       SYMBOL        SCL
+  B:00A0H.0       SYMBOL        SDA
+  C:115EH         SYMBOL        SDA_DONE
+  C:115CH         SYMBOL        SDA_HIGH
+  N:0031H         SYMBOL        SENSOR_VAL
+  C:11C0H         SYMBOL        SET_COLUMN
+  C:11D2H         SYMBOL        SET_PAGE
+  C:1308H         SYMBOL        SHIFTRIGHT6
+  C:130DH         SYMBOL        SHIFT_LOOP
+  C:123DH         SYMBOL        TEXT_ENG
+  C:11EEH         SYMBOL        TEXT_VIE
+  C:1317H         SYMBOL        VIE_MODE
+  C:12F3H         SYMBOL        WAIT_INTR
+  C:0000H         LINE#         3
+  C:0003H         LINE#         14
+  C:0005H         LINE#         15
+  C:0008H         LINE#         16
+  C:000BH         LINE#         17
+  C:000CH         LINE#         19
+  C:000FH         LINE#         20
+  C:1113H         LINE#         121
+  C:1115H         LINE#         122
+  C:1117H         LINE#         123
+  C:1119H         LINE#         125
+  C:111BH         LINE#         126
+  C:111DH         LINE#         127
+  C:111FH         LINE#         129
+  C:1121H         LINE#         130
+  C:1123H         LINE#         131
+  C:1125H         LINE#         132
+  C:1127H         LINE#         133
+  C:1128H         LINE#         134
+  C:112AH         LINE#         137
+  C:112CH         LINE#         138
+  C:112EH         LINE#         139
+  C:1130H         LINE#         140
+  C:1132H         LINE#         141
+  C:1133H         LINE#         142
+  C:1135H         LINE#         143
+  C:1137H         LINE#         144
+  C:1139H         LINE#         148
+  C:113BH         LINE#         150
+  C:113DH         LINE#         152
+  C:113FH         LINE#         153
+  C:1141H         LINE#         154
+  C:1142H         LINE#         158
+  C:1144H         LINE#         159
+  C:1146H         LINE#         160
+  C:1147H         LINE#         161
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 4
+
+
+  C:1149H         LINE#         162
+  C:114BH         LINE#         163
+  C:114CH         LINE#         166
+  C:114EH         LINE#         167
+  C:1150H         LINE#         168
+  C:1152H         LINE#         169
+  C:1153H         LINE#         172
+  C:1155H         LINE#         174
+  C:1156H         LINE#         175
+  C:1158H         LINE#         176
+  C:115AH         LINE#         177
+  C:115CH         LINE#         179
+  C:115EH         LINE#         181
+  C:115FH         LINE#         182
+  C:1161H         LINE#         183
+  C:1162H         LINE#         184
+  C:1164H         LINE#         185
+  C:1166H         LINE#         188
+  C:1168H         LINE#         189
+  C:116AH         LINE#         190
+  C:116CH         LINE#         191
+  C:116EH         LINE#         192
+  C:116FH         LINE#         196
+  C:1171H         LINE#         197
+  C:1173H         LINE#         198
+  C:1175H         LINE#         199
+  C:1177H         LINE#         200
+  C:1179H         LINE#         201
+  C:117AH         LINE#         202
+  C:117CH         LINE#         203
+  C:117EH         LINE#         204
+  C:117FH         LINE#         207
+  C:1181H         LINE#         208
+  C:1183H         LINE#         209
+  C:1185H         LINE#         210
+  C:1187H         LINE#         211
+  C:1189H         LINE#         212
+  C:118AH         LINE#         213
+  C:118CH         LINE#         214
+  C:118EH         LINE#         215
+  C:118FH         LINE#         219
+  C:1191H         LINE#         220
+  C:1193H         LINE#         222
+  C:1195H         LINE#         223
+  C:1197H         LINE#         225
+  C:1199H         LINE#         226
+  C:119BH         LINE#         228
+  C:119DH         LINE#         229
+  C:119FH         LINE#         230
+  C:11A1H         LINE#         231
+  C:11A3H         LINE#         233
+  C:11A5H         LINE#         234
+  C:11A7H         LINE#         235
+  C:11A9H         LINE#         236
+  C:11ABH         LINE#         237
+  C:11ADH         LINE#         238
+  C:11AFH         LINE#         240
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 5
+
+
+  C:11B1H         LINE#         241
+  C:11B3H         LINE#         242
+  C:11B5H         LINE#         243
+  C:11B7H         LINE#         244
+  C:11B9H         LINE#         245
+  C:11BBH         LINE#         247
+  C:11BDH         LINE#         248
+  C:11BFH         LINE#         250
+  C:11C0H         LINE#         254
+  C:11C1H         LINE#         255
+  C:11C3H         LINE#         256
+  C:11C5H         LINE#         257
+  C:11C6H         LINE#         258
+  C:11C8H         LINE#         260
+  C:11C9H         LINE#         261
+  C:11CBH         LINE#         262
+  C:11CCH         LINE#         263
+  C:11CEH         LINE#         264
+  C:11CFH         LINE#         265
+  C:11D1H         LINE#         266
+  C:11D2H         LINE#         269
+  C:11D3H         LINE#         270
+  C:11D5H         LINE#         271
+  C:11D6H         LINE#         272
+  C:11D8H         LINE#         273
+  C:11D9H         LINE#         276
+  C:11DBH         LINE#         278
+  C:11DCH         LINE#         279
+  C:11DDH         LINE#         280
+  C:11DFH         LINE#         281
+  C:11E1H         LINE#         282
+  C:11E3H         LINE#         283
+  C:11E5H         LINE#         284
+  C:11E7H         LINE#         286
+  C:11E9H         LINE#         287
+  C:11EBH         LINE#         288
+  C:11EDH         LINE#         289
+  C:11EEH         LINE#         293
+  C:11F1H         LINE#         294
+  C:11F3H         LINE#         296
+  C:11F4H         LINE#         297
+  C:11F6H         LINE#         298
+  C:11F7H         LINE#         299
+  C:11FAH         LINE#         300
+  C:11FCH         LINE#         302
+  C:11FDH         LINE#         303
+  C:11FFH         LINE#         304
+  C:1200H         LINE#         305
+  C:1203H         LINE#         306
+  C:1205H         LINE#         308
+  C:1206H         LINE#         309
+  C:1208H         LINE#         310
+  C:1209H         LINE#         311
+  C:120CH         LINE#         312
+  C:120EH         LINE#         314
+  C:120FH         LINE#         315
+  C:1211H         LINE#         316
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 6
+
+
+  C:1212H         LINE#         317
+  C:1215H         LINE#         318
+  C:1217H         LINE#         320
+  C:1218H         LINE#         321
+  C:121AH         LINE#         322
+  C:121BH         LINE#         323
+  C:121EH         LINE#         324
+  C:1220H         LINE#         326
+  C:1221H         LINE#         327
+  C:1223H         LINE#         328
+  C:1224H         LINE#         329
+  C:1227H         LINE#         330
+  C:1229H         LINE#         333
+  C:122AH         LINE#         339
+  C:122BH         LINE#         340
+  C:122CH         LINE#         341
+  C:122EH         LINE#         343
+  C:122FH         LINE#         344
+  C:1230H         LINE#         345
+  C:1232H         LINE#         347
+  C:1234H         LINE#         349
+  C:1235H         LINE#         350
+  C:1236H         LINE#         351
+  C:1237H         LINE#         352
+  C:1239H         LINE#         353
+  C:123AH         LINE#         354
+  C:123CH         LINE#         355
+  C:123DH         LINE#         360
+  C:1240H         LINE#         361
+  C:1242H         LINE#         363
+  C:1243H         LINE#         364
+  C:1245H         LINE#         365
+  C:1246H         LINE#         366
+  C:1249H         LINE#         367
+  C:124BH         LINE#         369
+  C:124CH         LINE#         370
+  C:124EH         LINE#         371
+  C:124FH         LINE#         372
+  C:1252H         LINE#         373
+  C:1254H         LINE#         375
+  C:1255H         LINE#         376
+  C:1257H         LINE#         377
+  C:1258H         LINE#         378
+  C:125BH         LINE#         379
+  C:125DH         LINE#         381
+  C:125EH         LINE#         382
+  C:1260H         LINE#         383
+  C:1261H         LINE#         384
+  C:1264H         LINE#         385
+  C:1266H         LINE#         387
+  C:1267H         LINE#         388
+  C:1269H         LINE#         389
+  C:126AH         LINE#         390
+  C:126DH         LINE#         391
+  C:126FH         LINE#         393
+  C:1270H         LINE#         394
+  C:1272H         LINE#         395
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 7
+
+
+  C:1273H         LINE#         396
+  C:1276H         LINE#         397
+  C:1278H         LINE#         399
+  C:1279H         LINE#         400
+  C:127BH         LINE#         401
+  C:127CH         LINE#         402
+  C:127FH         LINE#         403
+  C:1281H         LINE#         405
+  C:1282H         LINE#         406
+  C:1284H         LINE#         407
+  C:1285H         LINE#         408
+  C:1288H         LINE#         409
+  C:128AH         LINE#         411
+  C:128BH         LINE#         412
+  C:128DH         LINE#         413
+  C:128EH         LINE#         414
+  C:1291H         LINE#         415
+  C:1293H         LINE#         419
+  C:1294H         LINE#         428
+  C:1295H         LINE#         429
+  C:1298H         LINE#         430
+  C:1299H         LINE#         432
+  C:129CH         LINE#         433
+  C:129EH         LINE#         434
+  C:12A0H         LINE#         435
+  C:12A2H         LINE#         436
+  C:12A4H         LINE#         437
+  C:12A6H         LINE#         440
+  C:12A7H         LINE#         441
+  C:12A8H         LINE#         442
+  C:12AAH         LINE#         444
+  C:12ABH         LINE#         445
+  C:12ACH         LINE#         446
+  C:12AEH         LINE#         448
+  C:12B0H         LINE#         450
+  C:12B2H         LINE#         451
+  C:12B3H         LINE#         452
+  C:12B4H         LINE#         453
+  C:12B5H         LINE#         454
+  C:12B6H         LINE#         455
+  C:12B8H         LINE#         456
+  C:12B9H         LINE#         457
+  C:12BBH         LINE#         458
+  C:12BDH         LINE#         460
+  C:12BEH         LINE#         461
+  C:12BFH         LINE#         462
+  C:12C1H         LINE#         463
+  C:12C2H         LINE#         464
+  C:12C3H         LINE#         465
+  C:12C4H         LINE#         466
+  C:12C6H         LINE#         469
+  C:12C8H         LINE#         471
+  C:12CAH         LINE#         472
+  C:12CBH         LINE#         473
+  C:12CCH         LINE#         474
+  C:12CDH         LINE#         475
+  C:12CEH         LINE#         476
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 8
+
+
+  C:12D0H         LINE#         477
+  C:12D1H         LINE#         478
+  C:12D3H         LINE#         479
+  C:12D5H         LINE#         480
+  C:12D6H         LINE#         486
+  C:12D7H         LINE#         487
+  C:12DAH         LINE#         488
+  C:12DBH         LINE#         490
+  C:12DDH         LINE#         491
+  C:12E0H         LINE#         494
+  C:12E2H         LINE#         495
+  C:12E4H         LINE#         498
+  C:12E5H         LINE#         499
+  C:12E7H         LINE#         500
+  C:12E8H         LINE#         503
+  C:12EAH         LINE#         504
+  C:12ECH         LINE#         505
+  C:12EDH         LINE#         510
+  C:12EFH         LINE#         511
+  C:12F1H         LINE#         512
+  C:12F3H         LINE#         515
+  C:12F6H         LINE#         516
+  C:12F8H         LINE#         520
+  C:12FAH         LINE#         521
+  C:12FCH         LINE#         524
+  C:12FDH         LINE#         525
+  C:1300H         LINE#         526
+  C:1301H         LINE#         527
+  C:1303H         LINE#         529
+  C:1305H         LINE#         530
+  C:1307H         LINE#         531
+  C:1308H         LINE#         535
+  C:1309H         LINE#         536
+  C:130BH         LINE#         537
+  C:130DH         LINE#         539
+  C:130EH         LINE#         540
+  C:130FH         LINE#         541
+  C:1310H         LINE#         542
+  C:1311H         LINE#         544
+  C:1312H         LINE#         545
+  C:1313H         LINE#         546
+  C:1314H         LINE#         548
+  C:1316H         LINE#         549
+  C:1317H         LINE#         555
+  C:1319H         LINE#         556
+  C:131BH         LINE#         557
+  C:131DH         LINE#         558
+  C:131FH         LINE#         559
+  C:1320H         LINE#         563
+  C:1322H         LINE#         564
+  C:1324H         LINE#         565
+  C:1326H         LINE#         566
+  C:1328H         LINE#         567
+  -------         ENDMOD        FINAL
+
+*** WARNING L5: CODE SPACE MEMORY OVERLAP
+    FROM:    0000H
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/25/2025  18:15:40  PAGE 9
+
+
+    TO:      0002H
+
+*** WARNING L1: UNRESOLVED EXTERNAL SYMBOL
+    SYMBOL:  ?C_START
+    MODULE:  .\Objects\STARTUP.obj (?C_STARTUP)
+
+*** WARNING L2: REFERENCE MADE TO UNRESOLVED EXTERNAL
+    SYMBOL:  ?C_START
+    MODULE:  .\Objects\STARTUP.obj (?C_STARTUP)
+    ADDRESS: 1333H
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0348H BYTE (41%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=4920
+LINK/LOCATE RUN COMPLETE.  3 WARNING(S),  0 ERROR(S)

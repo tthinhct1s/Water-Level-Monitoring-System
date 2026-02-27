@@ -1,0 +1,76 @@
+A51 MACRO ASSEMBLER  READADC                                                              05/23/2025 11:55:09 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\ReadADC.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE ReadADC.a51 SET(SMALL) DEBUG PRINT(.\Listings\ReadADC.lst) OBJECT(.\Obj
+                      ects\ReadADC.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     ;CS equ P3.0
+                       2     ;RD equ P3.1
+                       3     ;WR equ P3.2
+                       4     ;INTR equ P3.3
+0000                   5     ORG 0000H
+0000 020032            6     LJMP SENSOR_VAL
+0032                   7     ORG 0032H
+0032                   8     SENSOR_VAL:
+0032                   9     READ:
+0032 C280             10             clr P0.0                ; chon adc
+0034 C282             11             clr P0.2
+0036 D282             12             setb P0.2               ; tao xung
+0038                  13     again:
+0038 2083FD           14             jb P0.3, again  ; doi INTR = 0
+003B C281             15             clr P0.1                ; bat dau doc gia tri adc
+003D A890             16             mov R0, P1
+003F D281             17             setb P0.1
+                      18             
+0041 E8               19             mov A, R0
+0042 75F00A           20             mov B, #10
+0045 A4               21             mul AB
+0046 114C             22             acall ShiftRight6       ;chia 64
+                      23             
+0048 88A0             24             mov P2, R0
+                      25             ;setb P3.1              ; ket thuc doc gia tri
+004A 80E6             26             sjmp READ
+004C                  27     ShiftRight6:
+004C F8               28             mov R0, A
+004D A9F0             29             mov R1, B
+004F 7A06             30             mov R2, #6
+0051                  31     Loop:
+0051 C3               32             CLR C
+0052 E9               33             mov A, R1
+0053 13               34             RRC A           ;dich phai byte cao 1 bit
+0054 F9               35             mov R1, A       ;luu lai B sau khi srl
+                      36             
+0055 E8               37             mov A, R0
+0056 13               38             RRC A           ;dich phai bit thap 1 bit
+0057 F8               39             mov R0, A       ;luu lai A sau khi srl
+0058 DAF7             40             DJNZ R2, Loop
+005A 22               41             ret
+                      42     
+                      43     END
+A51 MACRO ASSEMBLER  READADC                                                              05/23/2025 11:55:09 PAGE     2
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+AGAIN. . . . . . .  C ADDR   0038H   A   
+B. . . . . . . . .  D ADDR   00F0H   A   
+LOOP . . . . . . .  C ADDR   0051H   A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+READ . . . . . . .  C ADDR   0032H   A   
+SENSOR_VAL . . . .  C ADDR   0032H   A   
+SHIFTRIGHT6. . . .  C ADDR   004CH   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

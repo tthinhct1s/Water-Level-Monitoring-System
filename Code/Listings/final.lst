@@ -1,0 +1,732 @@
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     1
+
+
+MACRO ASSEMBLER A51 V8.2.7.0
+OBJECT MODULE PLACED IN .\Objects\final.obj
+ASSEMBLER INVOKED BY: C:\Keil_v5\C51\BIN\A51.EXE final.a51 SET(SMALL) DEBUG PRINT(.\Listings\final.lst) OBJECT(.\Objects
+                      \final.obj) EP
+
+LOC  OBJ            LINE     SOURCE
+
+                       1     
+0000                   2     ORG 0000H
+0000 021113            3     JMP MAIN
+                       4     
+                       5     
+                       6     
+                       7     
+  0000                 8     ENGLISH_MODE BIT 20H.0  ; 0: VIETNAM; 1:ENGLISH
+  0031                 9     SENSOR_VAL EQU 31h
+                      10     
+                      11             
+0003                  12     ORG 003H
+0003                  13     INTERUP:
+0003 B200             14         CPL ENGLISH_MODE     ; Toggle language bit
+0005 200004           15         JB ENGLISH_MODE, ENG ; If 1, English
+0008 121317           16         CALL VIE_MODE         ; Else, Vietnamese
+000B 32               17         RETI
+000C                  18     ENG:
+000C 121320           19         CALL ENG_MODE
+000F 32               20         RETI
+                      21     
+                      22     ;+--------------------------+
+                      23     ;|                                                      |
+                      24     ;|      FONT TABLE                              |
+                      25     ;|                                                      |
+                      26     ;+--------------------------+
+1000                  27     ORG 1000H   
+1000                  28     BIG_FONT_TABLE:
+                      29     ;; Each digit is 16 rows (DB) of 2 bytes each (10 pixels = 8 + 2)
+                      30     ; MSB is leftmost pixel, LSB is rightmost in each byte
+                      31     ;0
+1000 FE010101         32     DB 0FEH, 1H, 1H, 1H, 1H, 1H, 1H, 1H, 1H,  0FEH
+1004 01010101                
+1008 01FE                    
+100A 3F404040         33     DB 3FH, 40H, 40H, 40H, 40H, 40H, 40H, 40H, 40H, 3FH
+100E 40404040                
+1012 403F                    
+                      34     ;1
+1014 00080402         35     DB 0H, 8H, 4H, 2H, 0FFH, 0FFH, 0H, 0H, 0H, 0H
+1018 FFFF0000                
+101C 0000                    
+101E 60606060         36     DB 60H, 60H, 60H, 60H, 7FH, 7FH, 60H, 60H, 60H, 60H
+1022 7F7F6060                
+1026 6060                    
+                      37     
+                      38     ;2
+1028 81818181         39     DB 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 7EH
+102C 81818181                
+1030 817E                    
+1032 3F404040         40     DB 3FH, 40H, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  40H
+1036 40404040                
+103A 4040                    
+                      41     
+                      42     ;3
+103C 81818181         43     DB 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 7EH
+1040 81818181                
+1044 817E                    
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     2
+
+1046 40404040         44     DB 40H, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  40H, 3FH
+104A 40404040                
+104E 403F                    
+                      45     
+                      46     ;4
+1050 FF808080         47     DB 0FFH, 80H, 80H, 80H, 80H, 80H, 80H, 80H, 0FFH, 80H
+1054 80808080                
+1058 FF80                    
+105A 00000000         48     DB 0H, 0H, 0H, 0H, 0H, 0H, 0H, 0H, 7FH, 0H
+105E 00000000                
+1062 7F00                    
+                      49     
+                      50     ;5
+1064 7E818181         51     DB 7EH, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H
+1068 81818181                
+106C 8181                    
+106E 40404040         52     DB 40H, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  40H, 3FH
+1072 40404040                
+1076 403F                    
+                      53     
+                      54     ;6
+1078 7E818181         55     DB 7EH, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H
+107C 81818181                
+1080 8181                    
+1082 3F404040         56     DB 3FH, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  40H, 3FH
+1086 40404040                
+108A 403F                    
+                      57     
+                      58     ;7
+108C 00000001         59     DB 0H, 0H, 0H, 1H, 1H, 1H, 1H, 1H, 0E1H, 1FH
+1090 01010101                
+1094 E11F                    
+1096 00000000         60     DB 0H, 0H, 0H, 0H, 0H, 70H, 0CH, 03H, 0H, 0H
+109A 00700C03                
+109E 0000                    
+                      61     
+                      62     ;8
+10A0 7E818181         63     DB 7EH, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 7EH
+10A4 81818181                
+10A8 817E                    
+10AA 3F404040         64     DB 3FH, 40H, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  3FH
+10AE 40404040                
+10B2 403F                    
+                      65     
+                      66     ;9
+10B4 7E818181         67     DB 7EH, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 81H, 7EH
+10B8 81818181                
+10BC 817E                    
+10BE 00404040         68     DB 0H, 40H, 40H,  40H,  40H,  40H,  40H,  40H,  40H,  3FH
+10C2 40404040                
+10C6 403F                    
+                      69     
+                      70     
+                      71     ;  5x7 font table (LSB at TOP)
+                      72     
+                      73     ; Character 'M'
+10C8 7F081008         74     FONT_M:     DB  7FH, 8H, 10H, 8H, 7FH
+10CC 7F                      
+                      75     
+                      76     
+                      77     ; Character '?' 
+10CD 3E20A03D         78     FONT_U_HORN_ACUTE: DB 3EH, 20H, 0A0H, 3DH, 3H
+10D1 03                      
+                      79     
+                      80     ; Character 'c'
+10D2 3C424242         81     FONT_C:     DB  3Ch, 42h, 42h, 42h, 24h 
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     3
+
+10D6 24                      
+                      82     
+                      83     ; Space character
+10D7 00000000         84     FONT_SPACE: DB  00h, 00h, 00h, 00h, 00h  ; 
+10DB 00                      
+                      85     
+                      86     ; Character 'n' 
+10DC 7F020408         87     FONT_N:     DB  7FH, 2H, 4H, 8H, 7FH
+10E0 7F                      
+                      88     
+                      89     ; Character 'u' 
+10E1 7C40407D         90     FONT_U_HORN: DB 7CH, 40H, 40H, 7DH, 3H
+10E5 03                      
+                      91     
+                      92     ; Character 'o' (o with horn)
+10E6 304A4948         93     FONT_O_HORN: DB 30H, 4AH, 49H, 48H, 36H 
+10EA 36                      
+                      94     
+10EB FF201020         95     FONT_W: DB 0FFH, 20H, 10H, 20H, 0FFH
+10EF FF                      
+                      96     
+10F0 48A4A4A4         97     FONT_a: DB 48H, 0A4H, 0A4H, 0A4H, 7CH
+10F4 7C                      
+                      98     
+10F5 087E8888         99     FONT_t: DB 8H, 7EH, 88H, 88H, 00H
+10F9 00                      
+                     100     
+10FA 38549494        101     FONT_e: DB 38H, 54H, 94H, 94H, 48H
+10FE 48                      
+                     102     
+10FF FC080404        103     FONT_r: DB 0FCH, 08H, 04H, 04H, 08H
+1103 08                      
+                     104     
+1104 FF808080        105     FONT_L_UPPER: DB 0FFH, 80H, 80H, 80H, 80H
+1108 80                      
+                     106     
+1109 38408040        107     FONT_v: DB 38H, 40H, 80H, 40H, 38H
+110D 38                      
+                     108     
+110E 8282FE80        109     FONT_L: DB 82H, 82H, 0FEH, 80H, 80H
+1112 80                      
+                     110     
+                     111     
+                     112     
+                     113     
+                     114     
+                     115     
+                     116     
+  00A0               117     SDA    EQU P2.0
+  00A1               118     SCL    EQU P2.1
+                     119     
+1113                 120     MAIN:   
+1113 D2A8            121             SETB EX0      ; Enable INT0
+1115 D2AF            122         SETB EA       ; Global interrupt enable
+1117 D288            123         SETB IT0      ; Edge triggered
+                     124     
+1119 C200            125         CLR ENGLISH_MODE    ;DEFAULT AS VIETNAM
+111B 318F            126         ACALL OLED_INIT
+111D 3139            127         ACALL DELAY
+                     128         
+111F 7117            129             CALL VIE_MODE
+1121 792D            130             MOV R1, #45
+1123 7A03            131         MOV R2, #3
+1125 E531            132             MOV A, SENSOR_VAL
+1127 FB              133             MOV R3, A
+1128 51D6            134         ACALL DISPLAY_2DIGIT
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     4
+
+                     135     
+112A                 136     HOLD_LOOP:
+112A 51ED            137             CALL READ_SENSOR
+112C E531            138             MOV A, SENSOR_VAL
+112E 792D            139             MOV R1, #45
+1130 7A03            140         MOV R2, #3
+1132 FB              141             MOV R3, A
+1133 51D6            142             ACALL DISPLAY_2DIGIT
+1135 3139            143             ACALL DELAY
+1137 80F1            144             SJMP HOLD_LOOP
+                     145             
+                     146     ;--------------------
+1139                 147     DELAY:
+1139 7FC8            148         MOV R7, #200
+113B                 149     DLOOP1:
+113B 7EFA            150         MOV R6, #250
+113D                 151     DLOOP2:
+113D DEFE            152         DJNZ R6, DLOOP2
+113F DFFA            153         DJNZ R7, DLOOP1
+1141 22              154         RET
+                     155     
+                     156     ;--------------------
+1142                 157     I2C_START:
+1142 D2A0            158         SETB SDA
+1144 D2A1            159         SETB SCL
+1146 00              160         NOP
+1147 C2A0            161         CLR SDA
+1149 C2A1            162         CLR SCL
+114B 22              163         RET
+                     164     
+114C                 165     I2C_STOP:
+114C C2A0            166         CLR SDA
+114E D2A1            167         SETB SCL
+1150 D2A0            168         SETB SDA
+1152 22              169         RET
+                     170     
+1153                 171     I2C_WRITE:
+1153 7F08            172         MOV R7, #8
+1155                 173     I2C_WRITE_LOOP:
+1155 33              174         RLC A
+1156 4004            175         JC SDA_HIGH
+1158 C2A0            176         CLR SDA
+115A 8002            177         SJMP SDA_DONE
+115C                 178     SDA_HIGH:
+115C D2A0            179         SETB SDA
+115E                 180     SDA_DONE:
+115E 00              181         NOP
+115F D2A1            182         SETB SCL
+1161 00              183         NOP
+1162 C2A1            184         CLR SCL
+1164 DFEF            185         DJNZ R7, I2C_WRITE_LOOP
+                     186     
+                     187         ; Check ACK
+1166 D2A0            188         SETB SDA
+1168 D2A1            189         SETB SCL
+116A A2A0            190         MOV C, SDA
+116C C2A1            191         CLR SCL
+116E 22              192         RET
+                     193     
+                     194     ;--------------------
+116F                 195     OLED_COMMAND:
+116F 3142            196         CALL I2C_START
+1171 7478            197         MOV A, #078H       ; I2C address: 0x3C << 1 = 0x78
+1173 3153            198         CALL I2C_WRITE
+1175 7480            199         MOV A, #080H       ; Co=1, D/C#=0 (command)
+1177 3153            200         CALL I2C_WRITE
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     5
+
+1179 EC              201         MOV A, R4
+117A 3153            202         CALL I2C_WRITE
+117C 314C            203         CALL I2C_STOP
+117E 22              204         RET
+                     205     
+117F                 206     OLED_DATA:
+117F 3142            207         CALL I2C_START
+1181 7478            208         MOV A, #078H       ; I2C address: 0x3C << 1 = 0x78
+1183 3153            209         CALL I2C_WRITE
+1185 74C0            210         MOV A, #0C0H       ; Co=0, D/C#=1 (data)
+1187 3153            211         CALL I2C_WRITE
+1189 EC              212         MOV A, R4
+118A 3153            213         CALL I2C_WRITE
+118C 314C            214         CALL I2C_STOP
+118E 22              215         RET
+                     216     
+                     217     ;--------------------
+118F                 218     OLED_INIT:
+118F 7CAE            219         MOV R4, #0AEH      ; Display OFF
+1191 316F            220         CALL OLED_COMMAND
+                     221     
+1193 7CA6            222         MOV R4, #0A6H      ; Normal display
+1195 316F            223         CALL OLED_COMMAND
+                     224     
+1197 7C40            225         MOV R4, #040H      ; Display start line = 0
+1199 316F            226         CALL OLED_COMMAND
+                     227     
+119B 7C20            228         MOV R4, #020H      ; Set memory addressing mode
+119D 316F            229         CALL OLED_COMMAND
+119F 7C00            230         MOV R4, #000H      ; Horizontal addressing
+11A1 316F            231         CALL OLED_COMMAND
+                     232     
+11A3 7C21            233         MOV R4, #21H       ; Set column address
+11A5 316F            234         CALL OLED_COMMAND
+11A7 7C00            235         MOV R4, #00H       ; Start
+11A9 316F            236         CALL OLED_COMMAND
+11AB 7C7F            237         MOV R4, #7FH       ; End (127)
+11AD 316F            238         CALL OLED_COMMAND
+                     239     
+11AF 7C22            240         MOV R4, #22H       ; Set page address
+11B1 316F            241         CALL OLED_COMMAND
+11B3 7C00            242         MOV R4, #00H       ; Start
+11B5 316F            243         CALL OLED_COMMAND
+11B7 7C07            244         MOV R4, #07H       ; End
+11B9 316F            245         CALL OLED_COMMAND
+                     246     
+11BB 7CAF            247         MOV R4, #0AFH      ; Display ON
+11BD 316F            248         CALL OLED_COMMAND
+                     249     
+11BF 22              250         RET
+                     251     
+                     252     
+11C0                 253     SET_COLUMN:
+11C0 E8              254         MOV A, R0           ; R0 holds column value (0–127)
+11C1 540F            255         ANL A, #0FH         ; Keep lower 4 bits
+11C3 4400            256         ORL A, #00H         ; Lower column bits (0x00 – 0x0F)
+11C5 FC              257         MOV R4, A
+11C6 316F            258         ACALL OLED_COMMAND
+                     259     
+11C8 E8              260         MOV A, R0
+11C9 54F0            261         ANL A, #0F0H         ; Upper 4 bits
+11CB C4              262         SWAP A              ; Shift upper nibble to lower
+11CC 4410            263         ORL A, #10H         ; 0x10 is the upper column address command
+11CE FC              264         MOV R4, A
+11CF 316F            265         ACALL OLED_COMMAND
+11D1 22              266         RET
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     6
+
+                     267     
+11D2                 268     SET_PAGE:
+11D2 E8              269         MOV A, R0           ; R0 holds page number (0–7)
+11D3 24B0            270         ADD A, #0B0H        ; Page base address
+11D5 FC              271         MOV R4, A
+11D6 316F            272         CALL OLED_COMMAND
+11D8 22              273         RET
+                     274     ;--------------------
+11D9                 275     OLED_CLEAR:
+11D9 7908            276         MOV R1, #8         ; 8 pages
+11DB                 277     FILL_PAGE:
+11DB E9              278         MOV A, R1
+11DC F8              279         MOV R0, A
+11DD 31D2            280         ACALL SET_PAGE
+11DF 7800            281         MOV R0, #0
+11E1 31C0            282         ACALL SET_COLUMN
+11E3 7A82            283         MOV R2, #130       ; 128 columns
+11E5 7C00            284         MOV R4, #00H      ; Fill white (all pixels ON)
+11E7                 285     FILL_COLUMN:
+11E7 317F            286         CALL OLED_DATA
+11E9 DAFC            287         DJNZ R2, FILL_COLUMN
+11EB D9EE            288         DJNZ R1, FILL_PAGE
+11ED 22              289         RET
+                     290     
+                     291     ;------------
+11EE                 292     TEXT_VIE:
+11EE 9010C8          293             MOV DPTR, #FONT_M
+11F1 512A            294             ACALL DRAW_TEXT
+                     295           
+11F3 E9              296             MOV A, R1
+11F4 2406            297             ADD A, #6
+11F6 F9              298             MOV R1, A
+11F7 9010CD          299             MOV DPTR, #FONT_U_HORN_ACUTE
+11FA 512A            300             ACALL DRAW_TEXT
+                     301             
+11FC E9              302             MOV A, R1
+11FD 2406            303             ADD A, #6
+11FF F9              304             MOV R1, A
+1200 9010D2          305             MOV DPTR, #FONT_C
+1203 512A            306             ACALL DRAW_TEXT
+                     307           
+1205 E9              308             MOV A, R1
+1206 240A            309             ADD A, #10
+1208 F9              310             MOV R1, A
+1209 9010DC          311             MOV DPTR, #FONT_N
+120C 512A            312             ACALL DRAW_TEXT
+                     313           
+120E E9              314             MOV A, R1
+120F 2406            315             ADD A, #6
+1211 F9              316             MOV R1, A
+1212 9010E1          317             MOV DPTR, #FONT_U_HORN
+1215 512A            318             ACALL DRAW_TEXT
+                     319           
+1217 E9              320             MOV A, R1
+1218 2406            321             ADD A, #6
+121A F9              322             MOV R1, A
+121B 9010E6          323             MOV DPTR, #FONT_O_HORN
+121E 512A            324             ACALL DRAW_TEXT
+                     325           
+1220 E9              326             MOV A, R1
+1221 2406            327             ADD A, #6
+1223 F9              328             MOV R1, A
+1224 9010D2          329             MOV DPTR, #FONT_C
+1227 512A            330             ACALL DRAW_TEXT
+                     331           
+                     332           
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     7
+
+1229 22              333             RET
+                     334         
+                     335         
+                     336         
+122A                 337     DRAW_TEXT:
+                     338          ; Input: R1 = Column, R2 = Starting Page,DPTR= Poit to memory that storing the font
+122A E9              339             MOV A, R1
+122B F8              340             MOV R0, A
+122C 31C0            341             ACALL SET_COLUMN
+                     342          
+122E EA              343             MOV A, R2
+122F F8              344             MOV R0, A
+1230 31D2            345             ACALL SET_PAGE
+                     346             
+1232 7B05            347             MOV R3, #5
+1234                 348     DRAW_TEXT_LOOP:
+1234 E4              349             CLR A
+1235 93              350             MOVC A, @A+DPTR
+1236 FC              351             MOV R4, A
+1237 317F            352             ACALL OLED_DATA
+1239 A3              353             INC DPTR
+123A DBF8            354             DJNZ R3, DRAW_TEXT_LOOP
+123C 22              355             RET
+                     356             
+                     357             
+123D                 358     TEXT_ENG:
+                     359             ; Input: R1 = Column, R2 = Starting Page
+123D 9010EB          360             MOV DPTR, #FONT_W
+1240 512A            361             CALL DRAW_TEXT
+                     362           
+1242 E9              363             MOV A, R1
+1243 2406            364             ADD A, #6
+1245 F9              365             MOV R1, A
+1246 9010F0          366             MOV DPTR, #FONT_a
+1249 512A            367             CALL DRAW_TEXT
+                     368             
+124B E9              369             MOV A, R1
+124C 2406            370             ADD A, #6
+124E F9              371             MOV R1, A
+124F 9010F5          372             MOV DPTR, #FONT_t
+1252 512A            373             CALL DRAW_TEXT
+                     374           
+1254 E9              375             MOV A, R1
+1255 2405            376             ADD A, #5
+1257 F9              377             MOV R1, A
+1258 9010FA          378             MOV DPTR, #FONT_e
+125B 512A            379             CALL DRAW_TEXT
+                     380           
+125D E9              381             MOV A, R1
+125E 2406            382             ADD A, #6
+1260 F9              383             MOV R1, A
+1261 9010FF          384             MOV DPTR, #FONT_r
+1264 512A            385             CALL DRAW_TEXT
+                     386           
+1266 E9              387             MOV A, R1
+1267 240A            388             ADD A, #10
+1269 F9              389             MOV R1, A
+126A 901104          390             MOV DPTR, #FONT_L_UPPER
+126D 512A            391             CALL DRAW_TEXT
+                     392           
+126F E9              393             MOV A, R1
+1270 2406            394             ADD A, #6
+1272 F9              395             MOV R1, A
+1273 9010FA          396             MOV DPTR, #FONT_e
+1276 512A            397             CALL DRAW_TEXT
+                     398           
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     8
+
+1278 E9              399             MOV A, R1
+1279 2406            400             ADD A, #6
+127B F9              401             MOV R1, A
+127C 901109          402             MOV DPTR, #FONT_v
+127F 512A            403             CALL DRAW_TEXT
+                     404           
+1281 E9              405             MOV A, R1
+1282 2406            406             ADD A, #6
+1284 F9              407             MOV R1, A
+1285 9010FA          408             MOV DPTR, #FONT_e
+1288 512A            409             CALL DRAW_TEXT
+                     410           
+128A E9              411             MOV A, R1
+128B 2406            412             ADD A, #6
+128D F9              413             MOV R1, A
+128E 90110E          414             MOV DPTR, #FONT_L
+1291 512A            415             CALL DRAW_TEXT
+                     416     
+                     417           
+                     418           
+1293 22              419           RET
+                     420     
+                     421     
+                     422     
+                     423     ;---------------------------
+1294                 424     DISPLAY_BIG_DIGIT:
+                     425         ; Input: R1 = Column, R2 = Starting Page, R3 = Digit (0-9)
+                     426     
+                     427         ; Calculate font data offset
+1294 EB              428          MOV A, R3
+1295 75F014          429          MOV B, #20
+1298 A4              430          MUL AB 
+                     431     
+1299 901000          432          MOV DPTR, #BIG_FONT_TABLE
+129C 2582            433          ADD A, DPL
+129E F582            434          MOV DPL, A
+12A0 E583            435          MOV A, DPH
+12A2 3400            436          ADDC A, #0
+12A4 F583            437          MOV DPH, A
+                     438          
+                     439          
+12A6 E9              440          MOV A, R1
+12A7 F8              441          MOV R0, A
+12A8 31C0            442          CALL SET_COLUMN
+                     443          
+12AA EA              444          MOV A, R2
+12AB F8              445          MOV R0, A
+12AC 31D2            446          CALL SET_PAGE
+                     447          
+12AE 7F0A            448          MOV R7, #10                ; DISPLAY FIRST 10 BYTES 
+12B0                 449     HIGHTS_BYTES:
+12B0 C007            450           PUSH 7
+12B2 EF              451           MOV A, R7
+12B3 E4              452           CLR A
+12B4 93              453           MOVC A, @A+DPTR
+12B5 FC              454           MOV R4, A
+12B6 317F            455           CALL OLED_DATA
+12B8 A3              456           INC DPTR
+12B9 D007            457           POP 7
+12BB DFF3            458           DJNZ R7, HIGHTS_BYTES
+                     459           
+12BD E9              460           MOV A, R1
+12BE F8              461           MOV R0, A
+12BF 31C0            462           CALL SET_COLUMN
+12C1 EA              463           MOV A, R2
+12C2 04              464           INC A
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE     9
+
+12C3 F8              465           MOV R0, A
+12C4 31D2            466           CALL SET_PAGE
+                     467           
+                     468           
+12C6 7F0A            469           MOV R7, #10
+12C8                 470     LOW_BYTES:
+12C8 C007            471          PUSH 7
+12CA EF              472           MOV A, R7
+12CB E4              473           CLR A
+12CC 93              474           MOVC A, @A+DPTR
+12CD FC              475           MOV R4, A
+12CE 317F            476           CALL OLED_DATA
+12D0 A3              477           INC DPTR
+12D1 D007            478           POP 7
+12D3 DFF3            479           DJNZ R7, LOW_BYTES
+12D5 22              480             RET
+                     481     
+                     482     
+                     483     
+                     484     ;-------------------
+12D6                 485     DISPLAY_2DIGIT:
+12D6 EB              486         MOV A, R3
+12D7 75F00A          487         MOV B, #10
+12DA 84              488         DIV AB           ; A = tens, B = units
+                     489     
+12DB F532            490         MOV 32h, A       ; store tens digit in internal RAM 30h
+12DD 85F033          491         MOV 33h, B       ; store units digit in internal RAM 31h
+                     492     
+                     493         ; Display Tens Digit
+12E0 AB32            494         MOV R3, 32h
+12E2 5194            495         ACALL DISPLAY_BIG_DIGIT
+                     496     
+                     497         ; Adjust X position for units digit
+12E4 E9              498         MOV A, R1
+12E5 2414            499         ADD A, #20
+12E7 F9              500         MOV R1, A
+                     501     
+                     502         ; Display Units Digit
+12E8 AB33            503         MOV R3, 33h
+12EA 5194            504         ACALL DISPLAY_BIG_DIGIT
+12EC 22              505         RET
+                     506     
+                     507     ;-------------------
+                     508     ;       read sensor
+12ED                 509     READ_SENSOR:
+12ED C280            510             CLR P0.0                ; CS = 0
+12EF C282            511             CLR P0.2                ; WR = 0
+12F1 D282            512             SETB P0.2               ; WR = 1 -> Start conversion
+                     513     
+12F3                 514     WAIT_INTR:
+12F3 308302          515             JNB P0.3, READ_ADC
+12F6 80FB            516             SJMP WAIT_INTR
+                     517     
+                     518     
+12F8                 519     READ_ADC:
+12F8 C281            520             CLR P0.1                ; RD = 0
+12FA A890            521             MOV R0, P1              ; Read ADC value
+                     522     
+                     523             ; Scale the value
+12FC E8              524             MOV A, R0
+12FD 75F00A          525             MOV B, #10
+1300 A4              526             MUL AB
+1301 7108            527             ACALL SHIFTRIGHT6
+                     528             
+1303 8831            529             MOV SENSOR_VAL, R0      ; Store result
+1305 D281            530             SETB P0.1                       ; RD = 1 (end read)
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE    10
+
+1307 22              531             RET
+                     532     
+                     533     ; Divide A*B by 64
+1308                 534     SHIFTRIGHT6:
+1308 F8              535             MOV R0, A
+1309 A9F0            536             MOV R1, B
+130B 7A06            537             MOV R2, #6
+130D                 538     SHIFT_LOOP:
+130D C3              539             CLR C
+130E E9              540             MOV A, R1
+130F 13              541             RRC A
+1310 F9              542             MOV R1, A
+                     543     
+1311 E8              544             MOV A, R0
+1312 13              545             RRC A
+1313 F8              546             MOV R0, A
+                     547     
+1314 DAF7            548             DJNZ R2, SHIFT_LOOP
+1316 22              549             RET
+                     550     
+                     551     
+                     552     ;-----------------------
+                     553     ;       DISPLAY IN VIETNAMESE MODE
+1317                 554     VIE_MODE:
+1317 31D9            555             ACALL OLED_CLEAR
+1319 7928            556             MOV R1, #40
+131B 7A01            557             MOV R2, #1
+131D 31EE            558         CALL TEXT_VIE
+131F 22              559             RET
+                     560     ;-----------------------
+                     561     ;       DISPLAY IN ENGLISH MODE
+1320                 562     ENG_MODE:
+1320 31D9            563             ACALL OLED_CLEAR
+1322 7923            564             MOV R1, #35
+1324 7A01            565             MOV R2, #1
+1326 513D            566             CALL TEXT_ENG
+1328 22              567             RET
+                     568     END
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE    11
+
+SYMBOL TABLE LISTING
+------ ----- -------
+
+
+N A M E             T Y P E  V A L U E   ATTRIBUTES
+
+B. . . . . . . . .  D ADDR   00F0H   A   
+BIG_FONT_TABLE . .  C ADDR   1000H   A   
+DELAY. . . . . . .  C ADDR   1139H   A   
+DISPLAY_2DIGIT . .  C ADDR   12D6H   A   
+DISPLAY_BIG_DIGIT.  C ADDR   1294H   A   
+DLOOP1 . . . . . .  C ADDR   113BH   A   
+DLOOP2 . . . . . .  C ADDR   113DH   A   
+DPH. . . . . . . .  D ADDR   0083H   A   
+DPL. . . . . . . .  D ADDR   0082H   A   
+DRAW_TEXT. . . . .  C ADDR   122AH   A   
+DRAW_TEXT_LOOP . .  C ADDR   1234H   A   
+EA . . . . . . . .  B ADDR   00A8H.7 A   
+ENG. . . . . . . .  C ADDR   000CH   A   
+ENGLISH_MODE . . .  B ADDR   0020H.0 A   
+ENG_MODE . . . . .  C ADDR   1320H   A   
+EX0. . . . . . . .  B ADDR   00A8H.0 A   
+FILL_COLUMN. . . .  C ADDR   11E7H   A   
+FILL_PAGE. . . . .  C ADDR   11DBH   A   
+FONT_A . . . . . .  C ADDR   10F0H   A   
+FONT_C . . . . . .  C ADDR   10D2H   A   
+FONT_E . . . . . .  C ADDR   10FAH   A   
+FONT_L . . . . . .  C ADDR   110EH   A   
+FONT_L_UPPER . . .  C ADDR   1104H   A   
+FONT_M . . . . . .  C ADDR   10C8H   A   
+FONT_N . . . . . .  C ADDR   10DCH   A   
+FONT_O_HORN. . . .  C ADDR   10E6H   A   
+FONT_R . . . . . .  C ADDR   10FFH   A   
+FONT_SPACE . . . .  C ADDR   10D7H   A   
+FONT_T . . . . . .  C ADDR   10F5H   A   
+FONT_U_HORN. . . .  C ADDR   10E1H   A   
+FONT_U_HORN_ACUTE.  C ADDR   10CDH   A   
+FONT_V . . . . . .  C ADDR   1109H   A   
+FONT_W . . . . . .  C ADDR   10EBH   A   
+HIGHTS_BYTES . . .  C ADDR   12B0H   A   
+HOLD_LOOP. . . . .  C ADDR   112AH   A   
+I2C_START. . . . .  C ADDR   1142H   A   
+I2C_STOP . . . . .  C ADDR   114CH   A   
+I2C_WRITE. . . . .  C ADDR   1153H   A   
+I2C_WRITE_LOOP . .  C ADDR   1155H   A   
+INTERUP. . . . . .  C ADDR   0003H   A   
+IT0. . . . . . . .  B ADDR   0088H.0 A   
+LOW_BYTES. . . . .  C ADDR   12C8H   A   
+MAIN . . . . . . .  C ADDR   1113H   A   
+OLED_CLEAR . . . .  C ADDR   11D9H   A   
+OLED_COMMAND . . .  C ADDR   116FH   A   
+OLED_DATA. . . . .  C ADDR   117FH   A   
+OLED_INIT. . . . .  C ADDR   118FH   A   
+P0 . . . . . . . .  D ADDR   0080H   A   
+P1 . . . . . . . .  D ADDR   0090H   A   
+P2 . . . . . . . .  D ADDR   00A0H   A   
+READ_ADC . . . . .  C ADDR   12F8H   A   
+READ_SENSOR. . . .  C ADDR   12EDH   A   
+SCL. . . . . . . .  B ADDR   00A0H.1 A   
+SDA. . . . . . . .  B ADDR   00A0H.0 A   
+SDA_DONE . . . . .  C ADDR   115EH   A   
+SDA_HIGH . . . . .  C ADDR   115CH   A   
+SENSOR_VAL . . . .  N NUMB   0031H   A   
+SET_COLUMN . . . .  C ADDR   11C0H   A   
+SET_PAGE . . . . .  C ADDR   11D2H   A   
+SHIFTRIGHT6. . . .  C ADDR   1308H   A   
+A51 MACRO ASSEMBLER  FINAL                                                                05/25/2025 18:15:40 PAGE    12
+
+SHIFT_LOOP . . . .  C ADDR   130DH   A   
+TEXT_ENG . . . . .  C ADDR   123DH   A   
+TEXT_VIE . . . . .  C ADDR   11EEH   A   
+VIE_MODE . . . . .  C ADDR   1317H   A   
+WAIT_INTR. . . . .  C ADDR   12F3H   A   
+
+
+REGISTER BANK(S) USED: 0 
+
+
+ASSEMBLY COMPLETE.  0 WARNING(S), 0 ERROR(S)

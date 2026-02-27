@@ -1,0 +1,186 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    05/03/2025  16:03:29  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+C:\KEIL_V5\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\testC.obj TO .\Objects\testC PRINT (.\Listings\testC.m51)
+
+
+MEMORY MODEL: SMALL WITH FLOATING POINT ARITHMETIC
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\testC.obj (TESTC)
+  C:\KEIL_V5\C51\LIB\C51FPS.LIB (?C?FPDIV)
+  C:\KEIL_V5\C51\LIB\C51FPS.LIB (?C?FCAST)
+  C:\KEIL_V5\C51\LIB\C51FPS.LIB (?C?CASTF)
+  C:\KEIL_V5\C51\LIB\C51FPS.LIB (?C?FPGETOPN)
+  C:\KEIL_V5\C51\LIB\C51S.LIB (?C?LNEG)
+
+
+LINK MAP OF MODULE:  .\Objects\testC (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         ?DT?TESTC
+            IDATA   000AH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     016DH     UNIT         ?C?LIB_CODE
+            CODE    096DH     0020H     UNIT         ?PR?_DELAY?TESTC
+            CODE    098DH     001BH     UNIT         ?PR?MAIN?TESTC
+            CODE    09A8H     0010H     UNIT         ?PR?ADC_READ?TESTC
+            CODE    09B8H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\testC (?C_STARTUP)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?TESTC
+
+?PR?MAIN?TESTC
+  +--> ?PR?ADC_READ?TESTC
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\testC (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/03/2025  16:03:29  PAGE 2
+
+
+  -------         MODULE        ?C_STARTUP
+  C:09B8H         SEGMENT       ?C_C51STARTUP
+  I:000AH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:09BBH         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:09B8H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:09B8H         LINE#         133
+  C:09BAH         LINE#         134
+  C:09BBH         LINE#         135
+  C:09BCH         LINE#         136
+  C:09BEH         LINE#         185
+  C:09C1H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        TESTC
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  C:096DH         PUBLIC        _delay
+  B:00B0H.0       PUBLIC        P3_0
+  B:00B0H.1       PUBLIC        P3_1
+  B:00B0H.2       PUBLIC        P3_2
+  B:00B0H.3       PUBLIC        P3_3
+  C:098DH         PUBLIC        main
+  C:09A8H         PUBLIC        ADC_Read
+  D:0008H         PUBLIC        kq
+  -------         PROC          _DELAY
+  D:0006H         SYMBOL        ms
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:096DH         LINE#         14
+  C:096DH         LINE#         15
+  C:096DH         LINE#         17
+  C:0977H         LINE#         18
+  C:098CH         LINE#         19
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/03/2025  16:03:29  PAGE 3
+
+
+  -------         ENDPROC       _DELAY
+  -------         PROC          MAIN
+  -------         DO            
+  D:0007H         SYMBOL        value
+  -------         ENDDO         
+  C:098DH         LINE#         21
+  C:098DH         LINE#         22
+  C:098DH         LINE#         24
+  C:098DH         LINE#         25
+  C:098DH         LINE#         26
+  C:0990H         LINE#         27
+  C:09A4H         LINE#         28
+  C:09A6H         LINE#         30
+  -------         ENDPROC       MAIN
+  -------         PROC          ADC_READ
+  -------         DO            
+  D:0007H         SYMBOL        ketqua
+  -------         ENDDO         
+  C:09A8H         LINE#         33
+  C:09A8H         LINE#         34
+  C:09A8H         LINE#         37
+  C:09AAH         LINE#         38
+  C:09ACH         LINE#         39
+  C:09AEH         LINE#         40
+  C:09B1H         LINE#         42
+  C:09B3H         LINE#         43
+  C:09B5H         LINE#         44
+  C:09B7H         LINE#         46
+  C:09B7H         LINE#         47
+  -------         ENDPROC       ADC_READ
+  -------         ENDMOD        TESTC
+
+  -------         MODULE        ?C?FPDIV
+  C:0803H         PUBLIC        ?C?FPDIV
+  -------         ENDMOD        ?C?FPDIV
+
+  -------         MODULE        ?C?FCAST
+  C:08AAH         PUBLIC        ?C?FCASTC
+  C:08A5H         PUBLIC        ?C?FCASTI
+  C:08A0H         PUBLIC        ?C?FCASTL
+  -------         ENDMOD        ?C?FCAST
+
+  -------         MODULE        ?C?CASTF
+  C:08DEH         PUBLIC        ?C?CASTF
+  -------         ENDMOD        ?C?CASTF
+
+  -------         MODULE        ?C?LNEG
+  C:095FH         PUBLIC        ?C?LNEG
+  -------         ENDMOD        ?C?LNEG
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_DELAY?TESTC
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 005AH BYTE ( 4%) *
+******************************************************************************
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  05/03/2025  16:03:29  PAGE 4
+
+
+Program Size: data=11.0 xdata=0 code=455
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)
